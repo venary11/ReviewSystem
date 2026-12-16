@@ -48,7 +48,7 @@
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Location = new Point(201, 86);
+            lblTitle.Location = new Point(333, 9);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(98, 15);
             lblTitle.TabIndex = 0;
@@ -56,14 +56,14 @@
             // 
             // txtGuestName
             // 
-            txtGuestName.Location = new Point(470, 152);
+            txtGuestName.Location = new Point(243, 50);
             txtGuestName.Name = "txtGuestName";
             txtGuestName.Size = new Size(100, 23);
             txtGuestName.TabIndex = 1;
             // 
             // dtpVisitDate
             // 
-            dtpVisitDate.Location = new Point(519, 255);
+            dtpVisitDate.Location = new Point(243, 103);
             dtpVisitDate.Name = "dtpVisitDate";
             dtpVisitDate.Size = new Size(200, 23);
             dtpVisitDate.TabIndex = 2;
@@ -72,14 +72,14 @@
             // 
             cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCategory.FormattingEnabled = true;
-            cmbCategory.Location = new Point(377, 311);
+            cmbCategory.Location = new Point(591, 42);
             cmbCategory.Name = "cmbCategory";
             cmbCategory.Size = new Size(121, 23);
             cmbCategory.TabIndex = 3;
             // 
             // nudRating
             // 
-            nudRating.Location = new Point(621, 346);
+            nudRating.Location = new Point(243, 161);
             nudRating.Maximum = new decimal(new int[] { 5, 0, 0, 0 });
             nudRating.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudRating.Name = "nudRating";
@@ -89,17 +89,17 @@
             // 
             // btnSubmit
             // 
-            btnSubmit.Location = new Point(120, 257);
+            btnSubmit.Location = new Point(144, 297);
             btnSubmit.Name = "btnSubmit";
-            btnSubmit.Size = new Size(75, 23);
+            btnSubmit.Size = new Size(199, 45);
             btnSubmit.TabIndex = 5;
-            btnSubmit.Text = "button1";
+            btnSubmit.Text = "Отправить отзыв";
             btnSubmit.UseVisualStyleBackColor = true;
             // 
             // lblGuestName
             // 
             lblGuestName.AutoSize = true;
-            lblGuestName.Location = new Point(191, 46);
+            lblGuestName.Location = new Point(55, 50);
             lblGuestName.Name = "lblGuestName";
             lblGuestName.Size = new Size(147, 15);
             lblGuestName.TabIndex = 6;
@@ -108,7 +108,7 @@
             // lblVisitDate
             // 
             lblVisitDate.AutoSize = true;
-            lblVisitDate.Location = new Point(395, 26);
+            lblVisitDate.Location = new Point(55, 103);
             lblVisitDate.Name = "lblVisitDate";
             lblVisitDate.Size = new Size(103, 15);
             lblVisitDate.TabIndex = 7;
@@ -117,7 +117,7 @@
             // lblCategory
             // 
             lblCategory.AutoSize = true;
-            lblCategory.Location = new Point(542, 26);
+            lblCategory.Location = new Point(55, 163);
             lblCategory.Name = "lblCategory";
             lblCategory.Size = new Size(114, 15);
             lblCategory.TabIndex = 8;
@@ -126,7 +126,7 @@
             // lblRating
             // 
             lblRating.AutoSize = true;
-            lblRating.Location = new Point(675, 26);
+            lblRating.Location = new Point(243, 143);
             lblRating.Name = "lblRating";
             lblRating.Size = new Size(113, 15);
             lblRating.TabIndex = 9;
@@ -135,7 +135,7 @@
             // lblComment
             // 
             lblComment.AutoSize = true;
-            lblComment.Location = new Point(554, 70);
+            lblComment.Location = new Point(55, 217);
             lblComment.Name = "lblComment";
             lblComment.Size = new Size(82, 15);
             lblComment.TabIndex = 10;
@@ -144,7 +144,7 @@
             // lblStatus
             // 
             lblStatus.AutoSize = true;
-            lblStatus.Location = new Point(675, 70);
+            lblStatus.Location = new Point(55, 379);
             lblStatus.Name = "lblStatus";
             lblStatus.Size = new Size(14, 15);
             lblStatus.TabIndex = 11;
@@ -152,20 +152,20 @@
             // 
             // txtComment
             // 
-            txtComment.Location = new Point(470, 191);
+            txtComment.Location = new Point(243, 209);
             txtComment.Multiline = true;
             txtComment.Name = "txtComment";
             txtComment.ScrollBars = ScrollBars.Vertical;
-            txtComment.Size = new Size(100, 23);
+            txtComment.Size = new Size(488, 49);
             txtComment.TabIndex = 12;
             // 
             // btnBack
             // 
-            btnBack.Location = new Point(224, 255);
+            btnBack.Location = new Point(464, 297);
             btnBack.Name = "btnBack";
-            btnBack.Size = new Size(75, 23);
+            btnBack.Size = new Size(199, 45);
             btnBack.TabIndex = 13;
-            btnBack.Text = "button2";
+            btnBack.Text = "Назад";
             btnBack.UseVisualStyleBackColor = true;
             // 
             // ReviewForm
