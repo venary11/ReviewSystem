@@ -9,7 +9,6 @@ namespace ReviewSystem.Services
 {
     public static class ReviewService
     {
-        // Четыре категории отзыва
         public static readonly string[] Categories =
         {
             "Обслуживание",
@@ -18,7 +17,6 @@ namespace ReviewSystem.Services
             "ИТ-поддержка"
         };
 
-        // Проверка данных отзыва
         public static string Validate(
             string guestName,
             DateTime visitDate,
@@ -36,7 +34,7 @@ namespace ReviewSystem.Services
                 return "Дата посещения не может быть в будущем.";
 
             if (!Categories.Contains(category))
-                return "Выберите категорию из списка.";
+                return "Выберите категорию.";
 
             if (string.IsNullOrWhiteSpace(comment))
                 return "Напишите текст отзыва.";
@@ -47,7 +45,6 @@ namespace ReviewSystem.Services
             return "";
         }
 
-        // Проверка текстового формата даты
         public static bool TryParseVisitDate(
             string value,
             out DateTime date)
@@ -60,38 +57,32 @@ namespace ReviewSystem.Services
                 out date);
         }
 
-        // Универсальный расчёт средней оценки
         public static double? CalculateAverage(
             IEnumerable<Review> reviews,
             string category = "")
         {
-            var filtered = reviews
-                .Where(r =>
-                    string.IsNullOrWhiteSpace(category) ||
-                    r.Category == category)
-                .ToList();
+            var selected = string.IsNullOrWhiteSpace(category)
+                ? reviews.ToList()
+                : reviews.Where(r => r.Category == category).ToList();
 
-            if (filtered.Count == 0)
+            if (selected.Count == 0)
                 return null;
 
-            return filtered.Average(r => r.Rating);
+            return selected.Average(r => r.Rating);
         }
 
-        // Фильтрация отзывов
         public static List<Review> FilterReviews(
             IEnumerable<Review> reviews,
             string category,
             int? rating)
         {
-            return reviews
-                .Where(r =>
-                    (string.IsNullOrWhiteSpace(category) ||
-                     r.Category == category) &&
-                    (!rating.HasValue || r.Rating == rating.Value))
-                .ToList();
+            return reviews.Where(r =>
+                (string.IsNullOrWhiteSpace(category) ||
+                 r.Category == category) &&
+                (!rating.HasValue || r.Rating == rating.Value)
+            ).ToList();
         }
 
-        // Поиск критических отзывов
         public static List<Review> GetCriticalReviews(
             IEnumerable<Review> reviews)
         {

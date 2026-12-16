@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿
+using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using ReviewSystem.Models;
@@ -7,22 +9,18 @@ namespace ReviewSystem.Services
 {
     public static class ReviewStorage
     {
-        // Путь к папке с отзывами
         private static readonly string FolderPath =
-            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data");
+            Path.Combine(AppContext.BaseDirectory, "Data");
 
-        // Путь к файлу
         public static string FilePath =>
             Path.Combine(FolderPath, "reviews.json");
 
-        // Настройки сохранения JSON
         private static readonly JsonSerializerOptions Options =
             new JsonSerializerOptions
             {
                 WriteIndented = true
             };
 
-        // Загрузка отзывов
         public static List<Review> Load()
         {
             if (!File.Exists(FilePath))
@@ -33,13 +31,19 @@ namespace ReviewSystem.Services
             if (string.IsNullOrWhiteSpace(json))
                 return new List<Review>();
 
-            List<Review> reviews =
-                JsonSerializer.Deserialize<List<Review>>(json, Options);
-
-            return reviews ?? new List<Review>();
+            try
+            {
+                return JsonSerializer.Deserialize<List<Review>>(
+                    json, Options
+                ) ?? new List<Review>();
+            }
+            catch (JsonException ex)
+            {
+                throw new InvalidDataException(
+                    "Файл отзывов повреждён.", ex);
+            }
         }
 
-        // Сохранение отзывов
         public static void Save(List<Review> reviews)
         {
             Directory.CreateDirectory(FolderPath);
@@ -47,7 +51,11 @@ namespace ReviewSystem.Services
             string json =
                 JsonSerializer.Serialize(reviews, Options);
 
-            File.WriteAllText(FilePath, json);
+            string tempPath = FilePath + ".tmp";
+
+            File.WriteAllText(tempPath, json);
+
+            File.Move(tempPath, FilePath, true);
         }
     }
 }

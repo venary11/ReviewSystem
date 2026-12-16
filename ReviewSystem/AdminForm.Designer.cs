@@ -43,6 +43,7 @@
             dgvCategoryStats = new DataGridView();
             lblCriticalHeader = new Label();
             dgvCriticalReviews = new DataGridView();
+            btnOpenJson = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvReviews).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvCategoryStats).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvCriticalReviews).BeginInit();
@@ -51,7 +52,7 @@
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Location = new Point(399, 9);
+            lblTitle.Location = new Point(692, 12);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(147, 15);
             lblTitle.TabIndex = 0;
@@ -60,7 +61,7 @@
             // lblTotalReviews
             // 
             lblTotalReviews.AutoSize = true;
-            lblTotalReviews.Location = new Point(12, 207);
+            lblTotalReviews.Location = new Point(701, 36);
             lblTotalReviews.Name = "lblTotalReviews";
             lblTotalReviews.Size = new Size(105, 15);
             lblTotalReviews.TabIndex = 1;
@@ -70,7 +71,7 @@
             // lblAverageRating
             // 
             lblAverageRating.AutoSize = true;
-            lblAverageRating.Location = new Point(12, 232);
+            lblAverageRating.Location = new Point(830, 36);
             lblAverageRating.Name = "lblAverageRating";
             lblAverageRating.Size = new Size(114, 15);
             lblAverageRating.TabIndex = 2;
@@ -79,7 +80,7 @@
             // lblFilterCategory
             // 
             lblFilterCategory.AutoSize = true;
-            lblFilterCategory.Location = new Point(615, 298);
+            lblFilterCategory.Location = new Point(1206, 492);
             lblFilterCategory.Name = "lblFilterCategory";
             lblFilterCategory.Size = new Size(67, 15);
             lblFilterCategory.TabIndex = 3;
@@ -88,7 +89,7 @@
             // lblFilterRating
             // 
             lblFilterRating.AutoSize = true;
-            lblFilterRating.Location = new Point(615, 355);
+            lblFilterRating.Location = new Point(1206, 549);
             lblFilterRating.Name = "lblFilterRating";
             lblFilterRating.Size = new Size(51, 15);
             lblFilterRating.TabIndex = 4;
@@ -105,7 +106,7 @@
             // 
             // btnBack
             // 
-            btnBack.Location = new Point(808, 12);
+            btnBack.Location = new Point(1367, 8);
             btnBack.Name = "btnBack";
             btnBack.Size = new Size(75, 23);
             btnBack.TabIndex = 6;
@@ -114,9 +115,9 @@
             // 
             // btnResetFilters
             // 
-            btnResetFilters.Location = new Point(43, 331);
+            btnResetFilters.Location = new Point(1286, 596);
             btnResetFilters.Name = "btnResetFilters";
-            btnResetFilters.Size = new Size(334, 90);
+            btnResetFilters.Size = new Size(147, 30);
             btnResetFilters.TabIndex = 7;
             btnResetFilters.Text = "Сбросить фильтры";
             btnResetFilters.UseVisualStyleBackColor = true;
@@ -125,7 +126,7 @@
             // 
             cmbFilterCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFilterCategory.FormattingEnabled = true;
-            cmbFilterCategory.Location = new Point(742, 295);
+            cmbFilterCategory.Location = new Point(1333, 489);
             cmbFilterCategory.Name = "cmbFilterCategory";
             cmbFilterCategory.Size = new Size(121, 23);
             cmbFilterCategory.TabIndex = 8;
@@ -134,7 +135,7 @@
             // 
             cmbFilterRating.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFilterRating.FormattingEnabled = true;
-            cmbFilterRating.Location = new Point(742, 355);
+            cmbFilterRating.Location = new Point(1333, 549);
             cmbFilterRating.Name = "cmbFilterRating";
             cmbFilterRating.Size = new Size(121, 23);
             cmbFilterRating.TabIndex = 9;
@@ -146,13 +147,13 @@
             dgvReviews.Location = new Point(12, 54);
             dgvReviews.Name = "dgvReviews";
             dgvReviews.ReadOnly = true;
-            dgvReviews.Size = new Size(240, 150);
+            dgvReviews.Size = new Size(992, 150);
             dgvReviews.TabIndex = 10;
             // 
             // lblStatsHeader
             // 
             lblStatsHeader.AutoSize = true;
-            lblStatsHeader.Location = new Point(306, 36);
+            lblStatsHeader.Location = new Point(12, 238);
             lblStatsHeader.Name = "lblStatsHeader";
             lblStatsHeader.Size = new Size(158, 15);
             lblStatsHeader.TabIndex = 11;
@@ -162,16 +163,16 @@
             // 
             dgvCategoryStats.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCategoryStats.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCategoryStats.Location = new Point(306, 54);
+            dgvCategoryStats.Location = new Point(12, 256);
             dgvCategoryStats.Name = "dgvCategoryStats";
             dgvCategoryStats.ReadOnly = true;
-            dgvCategoryStats.Size = new Size(240, 150);
+            dgvCategoryStats.Size = new Size(992, 150);
             dgvCategoryStats.TabIndex = 12;
             // 
             // lblCriticalHeader
             // 
             lblCriticalHeader.AutoSize = true;
-            lblCriticalHeader.Location = new Point(615, 36);
+            lblCriticalHeader.Location = new Point(21, 444);
             lblCriticalHeader.Name = "lblCriticalHeader";
             lblCriticalHeader.Size = new Size(214, 15);
             lblCriticalHeader.TabIndex = 13;
@@ -181,17 +182,28 @@
             // 
             dgvCriticalReviews.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCriticalReviews.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCriticalReviews.Location = new Point(615, 54);
+            dgvCriticalReviews.Location = new Point(12, 467);
             dgvCriticalReviews.Name = "dgvCriticalReviews";
             dgvCriticalReviews.ReadOnly = true;
-            dgvCriticalReviews.Size = new Size(240, 150);
+            dgvCriticalReviews.Size = new Size(992, 150);
             dgvCriticalReviews.TabIndex = 14;
+            // 
+            // btnOpenJson
+            // 
+            btnOpenJson.Location = new Point(114, 12);
+            btnOpenJson.Name = "btnOpenJson";
+            btnOpenJson.Size = new Size(121, 23);
+            btnOpenJson.TabIndex = 15;
+            btnOpenJson.Text = "Открыть JSON";
+            btnOpenJson.UseVisualStyleBackColor = true;
+            btnOpenJson.Click += btnOpenJson_Click;
             // 
             // AdminForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(895, 450);
+            ClientSize = new Size(1466, 654);
+            Controls.Add(btnOpenJson);
             Controls.Add(dgvCriticalReviews);
             Controls.Add(lblCriticalHeader);
             Controls.Add(dgvCategoryStats);
@@ -233,5 +245,6 @@
         private DataGridView dgvCategoryStats;
         private Label lblCriticalHeader;
         private DataGridView dgvCriticalReviews;
+        private Button btnOpenJson;
     }
 }

@@ -63,6 +63,7 @@
             btnLogin.TabIndex = 2;
             btnLogin.Text = "\tВойти";
             btnLogin.UseVisualStyleBackColor = true;
+            btnLogin.Click += btnLogin_Click;
             // 
             // btnGuest
             // 
@@ -72,6 +73,7 @@
             btnGuest.TabIndex = 3;
             btnGuest.Text = "Войти как гость";
             btnGuest.UseVisualStyleBackColor = true;
+            btnGuest.Click += btnGuest_Click;
             // 
             // lblSubtitle
             // 
@@ -116,7 +118,7 @@
             txtPassword.Size = new Size(496, 23);
             txtPassword.TabIndex = 8;
             // 
-            // Form1
+            // LoginForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -130,7 +132,7 @@
             Controls.Add(btnLogin);
             Controls.Add(txtLogin);
             Controls.Add(lblHotelName);
-            Name = "Form1";
+            Name = "LoginForm";
             Text = "Form1";
             ResumeLayout(false);
             PerformLayout();
