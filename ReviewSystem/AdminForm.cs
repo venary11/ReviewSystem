@@ -231,9 +231,39 @@ namespace ReviewSystem
         }
 
 
-        
+        private void btnOpenJson_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string file = System.IO.Path.Combine(
+                    AppContext.BaseDirectory,
+                    "Data",
+                    "reviews.json"
+                );
+
+                if (!System.IO.File.Exists(file))
+                {
+                    MessageBox.Show(
+                        "Файл отзывов пока не создан. Сначала отправьте отзыв.",
+                        "Информация"
+                    );
+                    return;
+                }
+
+                System.Diagnostics.Process.Start(
+                    "notepad.exe",
+                    "\"" + file + "\""
+                );
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Не удалось открыть JSON:\n" + ex.Message,
+                    "Ошибка"
+                );
             }
         }
 
- 
+    }
+}
 
